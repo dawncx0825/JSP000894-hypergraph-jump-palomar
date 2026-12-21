@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: Erdős 1075. A counterexample to a uniform hypergraph jump
+  description: A counterexample to the uniform hypergraph jump assertion. Uniformity five suffices
+    to refute the universal quantifier. The cyclic template and potential are from the anonymous
+    Zenodo archive (version 7, CC BY 4.0). The argument controls the oscillation of the potential
+    and counts induced edges in disjoint slots. Counterexamples at multiples of a fixed order suffice
+    for the eventual quantifier.
+  authors:
+  - Xiru An
+  responsible_maintainers:
+  - Xiru An
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+sources:
+- title: Counterexamples to Erdős Problem 1075
+  id: https://doi.org/10.5281/zenodo.22667633
+  type: web
+  authors:
+  - Anonymous
+  relationship: formalizes
+  note: The cyclic template and potential are from the anonymous Zenodo archive (version 7, CC BY
+    4.0). The argument controls the oscillation of the potential and counts induced edges in disjoint
+    slots. Counterexamples at multiples of a fixed order suffice for the eventual quantifier.
+- title: Erdős problem 1075
+  id: https://www.erdosproblems.com/1075
+  type: web
+  relationship: background
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1075.lean
+  relationship: adapts
+  note: Source of the statement and its conventions. The original question is restated with its answer.
+- id: https://doi.org/10.5281/zenodo.22667633
+  relationship: other
+  note: The archive includes earlier Lean code. Here the cyclic estimate, construction and counting
+    proofs are reimplemented. The finite hypergraph definitions are adapted from FormalConjecturesForMathlib.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Xiru An directed the project. OpenAI Codex developed the rewritten Lean proofs, adapted
+      the module interfaces and prepared the verification files.
+review:
+  status: Local Lean 4.35.0 compilation and axiom check of the comparison target. No independent
+    human verification is claimed.
+alignment:
+  namespace: StatementReview
+  statements:
+  - source: Erdős 1075
+    lean: StatementReview.solve1075
+    module: Answer
+    status: proved
+    note: A counterexample to the uniform hypergraph jump assertion. Uniformity five suffices to
+      refute the universal quantifier.
