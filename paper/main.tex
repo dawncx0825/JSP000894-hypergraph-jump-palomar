@@ -1,0 +1,273 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,microtype,fancyhdr}
+\definecolor{ink}{RGB}{22,67,86}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={A cyclic energy estimate for five-uniform hypergraphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{ink}A cyclic energy estimate for five-uniform hypergraphs}
+\fancyhead[R]{\small\color{ink}JSP-000894}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\title{A cyclic energy estimate for\\five-uniform hypergraphs}
+\author{Xiru An (dawncx0825)\\[2pt]\small Erd\H{o}s problem 1075 \quad $\cdot$ \quad JSP-000894}
+\date{}
+\hypersetup{pdfauthor={Xiru An (dawncx0825)}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a direct bound on the induced edge counts of a cyclic construction for Erd\H{o}s problem 1075. A potential on two alternating rows controls the loss along the entire cycle. Comparing each entry with a light entry gives an error of at most $1/n$ in the density coefficient for a cycle of length $n$. An integral choice of class sizes yields a strict excess over the balanced five-partite count on every positive multiple of $15n$. These two estimates disprove the proposed universal density jump. We include the finite counting argument and the scalar inequalities used in the Lean proof.
+\end{abstract}
+
+\section{The order of the choices}
+For a family $H$ of distinct $r$-element sets write
+$\e_H(S)=|\{E\in H:E\subseteq S\}|$. Erd\H{o}s problem 1075
+\cite{problem,fc} asks whether for every $r\ge3$ there exists $c>r^{-r}$
+such that the following holds. Given any $\varepsilon>0$, there is an
+integer function $m(N)\to\infty$ such that, for every large $N$, every
+$r$-graph with at least $(1+\varepsilon)(N/r)^r$ edges has a set $S$
+of size $m(N)$ with $\e_H(S)\ge c|S|^r$.
+
+\begin{theorem}\label{th}
+For all integers $n,k\ge1$ there is a five-uniform hypergraph on
+$N=15nk$ vertices with
+\[
+ |H|=(3nk)^5+2n^2 k^5,\qquad
+ \e_H(S)\le (1/3125+1/n)|S|^5\quad\text{for every }S.
+\]
+Consequently the answer to the question is negative.
+\end{theorem}
+
+Indeed, given $c>1/3125$, choose $n>1/(c-1/3125)$ and fix
+$\varepsilon=(3n)^{-5}$. The required edge count is then $(3nk)^5+k^5$.
+For any proposed $m$, take $k$ large enough that $m(15nk)\ge1$ and
+$15nk$ exceeds the threshold in the question. The theorem rules out
+every nonempty $S$ of the requested density. Only this unbounded
+sequence of orders is needed.
+
+We adapt the cyclic template, potential and cubic loss estimate
+of \cite{template} to a closed cycle.
+The entire error comes from the weight of one entry. The final
+degree-five estimate follows by testing the two endpoints of a linear
+function, without dividing by the mass of either row.
+
+\section{Counting with disjoint slots}
+Take $n$ classes $X_i$, $n$ classes $Y_i$, with indices read modulo
+$n$, and seven further classes $W,U,V,C,D_1,D_2,D_3$. They partition
+the vertex set, and some may be empty. Write $\mathcal D=\bigcup_jD_j$.
+For each row of the following table, choose one vertex independently
+from each of its five slots. Use the resulting unordered set as an edge.
+\[
+\begin{array}{c@{\quad}ccccc}
+\toprule
+\text{row}&1&2&3&4&5\\
+\midrule
+ L_i&W&U&X_i&Y_i\cup C&\mathcal D\cup\bigcup_{j\ne i}Y_j\\
+ R_i&W&V&Y_i&X_{i+1}\cup C&\mathcal D\cup\bigcup_{j\ne i+1}X_j\\
+ *&U&V&D_1&D_2&D_3\\
+\bottomrule
+\end{array}
+\]
+
+\begin{lemma}\label{count}
+Let $a_i,b_i,w,u,v,p,d_j$ denote the numbers of vertices of $S$ in
+$X_i,Y_i,W,U,V,C,D_j$, respectively. Put
+\[
+ A=\sum_{i<n}a_i,\qquad B=\sum_{i<n}b_i,\qquad D=d_1+d_2+d_3,
+ \qquad t=A+B+p+D .
+\]
+Then $|S|=w+u+v+t$ and
+\begin{align}
+ F&=\sum_{i<n}a_i(b_i+p)(B+D-b_i),\notag\\
+ G&=\sum_{i<n}b_i(a_{i+1}+p)(A+D-a_{i+1}),\notag\\
+ \e_H(S)&=w(uF+vG)+uvd_1d_2d_3 .\label{score}
+\end{align}
+\end{lemma}
+\begin{proof}
+Each row has pairwise disjoint slots. The intersections with $W,U,V$
+identify the type of row. Within the left type exactly one vertex
+belongs to an $X$ class, so the index is recovered. The right type
+uses the unique $Y$ class. Once the row is known, intersecting the
+edge with its five slots recovers the ordered choices. Thus the list
+of choices maps injectively to edges. Restricting all slots to $S$
+gives exactly the lists whose edges are contained in $S$. The product
+rule within each row and addition over rows give \eqref{score}.
+The formula for $|S|$ follows by partitioning $S$ into its classes.
+\end{proof}
+
+For the full vertex set choose $a_i=b_i=3k$, $w=3nk$, $u=nk$,
+$v=2nk$, $p=3(n-1)k$, and $d_1=d_2=d_3=k$. These sizes sum to $15nk$,
+so they may be realized by partitioning a labelled set of that order.
+In both sums the last two factors are each $3nk$. Hence
+$F=G=(3nk)^3$, and the first term of \eqref{score} equals $(3nk)^5$.
+The final row contributes $2n^2k^5$. This proves the first assertion
+of Theorem~\ref{th}. We now allow all the weights to be arbitrary
+nonnegative reals.
+
+\section{A potential on the closed cycle}
+Write $a_n=a_0$. Given $0\le s\le1$ and parameters $\alpha,\beta$, set
+\[
+ L_i=s a_i(b_i-\beta)^2,\quad
+ R_i=(1-s)b_i(a_{i+1}-\alpha)^2,\quad
+ \cost=\sum_{i<n}(L_i+R_i).
+\]
+The letters $L_i,R_i$ now denote the costs associated with the two rows.
+
+\begin{lemma}\label{osc}
+Let $P_n=P_0$, and suppose $P_i\le Q_i\le P_{i+1}+r_i$ with
+$r_i\ge0$ for $0\le i<n$. Then for any $i,k<n$,
+\[
+ Q_i\le P_k+\sum_{j<n}r_j .
+\]
+\end{lemma}
+\begin{proof}
+Put $C_i=\sum_{j<i}r_j$. Both $C_i$ and $P_i+C_i$ are nondecreasing.
+Also $Q_i+C_i\le P_{i+1}+C_{i+1}$. If $i+1\le k$, the latter is
+at most $P_k+C_k$. If $k\le i$, it is at most $P_0+C_n$, and
+$P_0\le P_k+C_k\le P_k+C_i$. Both cases give the assertion.
+\end{proof}
+
+For $x\ge0$ put $\phi(x)=x-x^2/2$ for $x\le1$ and $\phi(x)=1/2$
+otherwise. Then $\phi(x)\le x$, and $\phi(x)\ge2/9$ if $x\ge1/3$.
+For $x,y\ge0$,
+\begin{equation}\label{ramp}
+ \phi(x)-\phi(y)\le x(1-y)^2 .
+\end{equation}
+For $y\ge1$ the left side is nonpositive. For $y\le1\le x$ it is
+$(1-y)^2/2$. For $x,y\le1$ twice the difference between the right and
+left sides equals
+$(x-2y+y^2)^2+y(1-y)^2(2-y)\ge0$.
+
+\begin{lemma}\label{circuit}
+Suppose $0<\alpha,\beta\le t/2$, $A+B\ge t/4$, and
+\[
+ 0\le M\le\min\{s\alpha\beta^2,(1-s)\beta\alpha^2\}.
+\]
+Then $\cost+t^3/n\ge2M/9$.
+\end{lemma}
+\begin{proof}
+Put $P_i=M\phi(a_i/\alpha)$ and $Q_i=M\phi(b_i/\beta)+L_i$.
+Applying \eqref{ramp} to $a_i/\alpha,b_i/\beta$ gives
+$P_i\le Q_i$, since the factor $M/(\alpha\beta^2)$ is at most $s$.
+Applying it to $b_i/\beta,a_{i+1}/\alpha$ gives
+$Q_i\le P_{i+1}+L_i+R_i$. Choose $k$ with $a_k\le A/n\le t/n$.
+Then
+\[
+ P_k\le M a_k/\alpha\le s\beta^2 a_k\le t^3/n .
+\]
+Lemma~\ref{osc} bounds every $Q_i$ by $\cost+t^3/n$. If some
+$a_i/\alpha$ or $b_i/\beta$ is at least $1/3$, the corresponding
+$Q_i$ is at least $2M/9$.
+
+In the remaining case $(b_i-\beta)^2\ge4\beta^2/9$ and
+$(a_{i+1}-\alpha)^2\ge4\alpha^2/9$, including the wrap at $n$.
+As $ts\beta^2\ge2M$ and $t(1-s)\alpha^2\ge2M$, summing gives
+$t\cost\ge8M(A+B)/9\ge2Mt/9$. Here $t>0$.
+\end{proof}
+
+\section{Paying for the last row}
+\begin{prop}\label{cubic}
+For all the weights in Lemma~\ref{count} and $0\le s\le1$,
+\[
+ sF+(1-s)G\le t^3/27-s(1-s)D^3/10+t^3/n .
+\]
+\end{prop}
+\begin{proof}
+Take $\alpha=(A+D-p)/2$ and $\beta=(B+D-p)/2$, which may for
+now have either sign. Put $L=|A-t/3|+|B-t/3|$. Since the two factors
+in $(b_i+p)(B+D-b_i)$ sum to $t-A$, their product is
+$(t-A)^2/4-(b_i-\beta)^2$. The same identity for the other row gives
+\begin{align*}
+ t^3/27-sF-(1-s)G
+ &=\cost+\tfrac{s}{4}(A-t/3)^2(4t/3-A)\\
+ &\hspace{12mm}+\tfrac{1-s}{4}(B-t/3)^2(4t/3-B).
+\end{align*}
+Both final linear factors are at least $t/3+D\ge4D/3$.
+For $x=|A-t/3|$ and $y=|B-t/3|$,
+\[
+ sx^2+(1-s)y^2-s(1-s)(x+y)^2=(sx-(1-s)y)^2 .
+\]
+Thus the deficit is at least $\cost+s(1-s)DL^2/3$.
+If $20L\ge11D$, then $DL^2/3\ge121D^3/1200\ge D^3/10$, which suffices.
+
+Suppose $20L<11D$. We have
+$2t/3-L\le A+B\le t-D$, so $D\le t/3+L< t/3+11D/20$.
+Hence $D<20t/27$ and $A+B>7t/27>t/4$.
+Writing $m=D-L>0$, we have
+\[
+ \alpha=D+(A-t/3)+(B-t/3)/2\ge m,\qquad
+ \beta=D+(B-t/3)+(A-t/3)/2\ge m .
+\]
+Both parameters are at most $t/2$. Lemma~\ref{circuit} therefore applies
+with $M=s(1-s)m^3$. Adding the error $t^3/n$ to the deficit gives
+at least $s(1-s)(DL^2/3+2m^3/9)$. To finish, substitute $D=L+m$ and
+expand
+\begin{align*}
+ 90\left(\frac{DL^2}{3}+\frac{2m^3}{9}-\frac{D^3}{10}\right)
+ &=21(L-3m/5)^2(L+6m/5)\\
+ &\quad+3m(L-18m/25)^2+233m^3/625\ge0 .
+\end{align*}
+\end{proof}
+
+\section{Two endpoint inequalities}
+Let $q=u+v$ and $r=w+q+t$. Choose $s$ with $u=qs$ and $v=q(1-s)$,
+taking $s=0$ when $q=0$. Put $e=s(1-s)D^3$, so $0\le e\le t^3/4$.
+The arithmetic--geometric mean inequality gives $d_1d_2d_3\le D^3/27$.
+Using Proposition~\ref{cubic} in \eqref{score} yields
+\[
+ \e_H(S)\le wq(t^3/27-e/10)+q^2e/27+wqt^3/n .
+\]
+The last term is at most $r^5/n$. The other terms are affine in $e$.
+At $e=0$ their sum is $wqt^3/27\le(r/5)^5$, by applying AM--GM
+to $w,q,t/3,t/3,t/3$. At $e=t^3/4$ it is
+\[
+ \frac{13}{40}\frac{wqt^3}{27}+\frac{q^2t^3}{108}
+ \le \frac{13w(q+t)^4}{40\cdot256}+\frac{(q+t)^5}{3125}
+ \le \frac{(w+q+t)^5}{3125}.
+\]
+For the first inequality use AM--GM on $q,t/3,t/3,t/3$ and on
+$q/2,q/2,t/3,t/3,t/3$. For the second,
+$13/(40\cdot256)\le5/3125$, so the constant and linear terms of the
+binomial expansion in $w$ suffice. This proves the local bound of
+Theorem~\ref{th}, including $t=0$ and $q=0$.
+
+The formal proof checks the AM--GM steps by polynomial identities.
+For example, for the last two products the nonnegative remainders are
+\begin{align*}
+ 27(q+t)^4-256qt^3&=(3q-t)^2(27t^2+14qt+3q^2),\\
+ 108(q+t)^5-3125q^2t^3&=(3q-2t)^2(27t^3+216qt^2+76q^2t+12q^3).
+\end{align*}
+For three factors $x,y,z$ one first uses $4xy\le(x+y)^2$ and then
+$4(z+b)^3-27zb^2=(2z-b)^2(4b+z)$ with $b=x+y$.
+
+\section*{Correspondence with Lean}
+The implementation uses a direct census of the five slots and the closed
+cycle estimate of Lemma~\ref{circuit}. The table uses the namespace \code{Wheel}
+except in the last row.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Declarations\\\midrule
+List recovery and induced counts & \code{recover}, \code{uniform}, \code{evaluate}, \code{score_eq}\\
+Potential comparison & \code{oscillation}, \code{ramp_move}, \code{circuit}\\
+Cubic bound & \code{balance}, \code{rescue}, \code{loss}, \code{cubic}\\
+Two endpoint tests & \code{ends}, \code{interpolate}, \code{bound}, \code{capacity}\\
+Theorem~\ref{th} & \code{colours}, \code{order}, \code{surplus}, \code{construct}\\
+Negation of the universal statement & \code{Erdos1075.erdos_1075}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lean proof.} \href{https://github.com/dawncx0825/JSP000894-hypergraph-jump-palomar/blob/316a7ef10a59b006058f2e615bbbee2e153417b9/Answer.lean}{\texttt{StatementReview.solve1075}} passed \href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50752883585}{Palomar mechanical verification} on 21 December 2026. The verified target is the negation of the universal assertion. Xiru An directed the formalization and exposition. OpenAI Codex generated the Lean code and manuscript under that direction.
+
+\begin{thebibliography}{3}\small\raggedright
+\bibitem{problem} T.\,F. Bloom (ed.), \href{https://www.erdosproblems.com/1075}{Erd\H{o}s Problems, no.~1075}.
+\bibitem{template} Anonymous, \emph{Counterexamples to Erd\H{o}s Problem 1075},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.22667633}{doi:10.5281/zenodo.22667633}.
+\bibitem{fc} The Formal Conjectures Authors, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1075.lean}{Erd\H{o}s problem 1075, formal statement}.
+\end{thebibliography}
+\end{document}
