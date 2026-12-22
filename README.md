@@ -1,6 +1,12 @@
 # Erdős 1075. A counterexample to a uniform hypergraph jump
 
-A counterexample to the uniform hypergraph jump assertion. Uniformity five suffices to refute the universal quantifier.
+The proposed assertion says that for each integer $r \ge 3$ there is a constant $c > 1/r^r$ with the following property. For every $\varepsilon > 0$ one can choose a function $m(n)$ tending to infinity such that for all sufficiently large $n$, every $r$-uniform hypergraph on $n$ vertices with at least
+$$
+(1+\varepsilon)(n/r)^r
+$$
+edges contains an induced subhypergraph on exactly $m(n)$ vertices with at least $c\,m(n)^r$ edges.
+
+The Lean theorem refutes this assertion at $r=5$. For every proposed $c > 1/5^5$, there is an $\varepsilon > 0$ such that every choice of $m(n)$ tending to infinity fails for arbitrarily large $n$.
 
 The cyclic template and potential are from the anonymous Zenodo archive (version 7, CC BY 4.0). The argument controls the oscillation of the potential and counts induced edges in disjoint slots. Counterexamples at multiples of a fixed order suffice for the eventual quantifier.
 
