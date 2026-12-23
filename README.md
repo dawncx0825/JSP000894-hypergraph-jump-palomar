@@ -6,7 +6,7 @@ $$
 $$
 edges contains an induced subhypergraph on exactly $m(n)$ vertices with at least $c\,m(n)^r$ edges.
 
-The Lean theorem refutes this assertion at $r=5$. For every proposed $c > 1/5^5$, there is an $\varepsilon > 0$ such that every choice of $m(n)$ tending to infinity fails for arbitrarily large $n$.
+The theorem checked by Palomar, `StatementReview.solve1075`, negates the universal assertion above. Its statement leaves the failing uniformity unspecified. The [proof](Solution.lean#L10-L12) uses $r=5$ by applying the assumed assertion to that value and deriving a contradiction.
 
 The cyclic template and potential are from the anonymous Zenodo archive (version 7, CC BY 4.0). The argument controls the oscillation of the potential and counts induced edges in disjoint slots. Counterexamples at multiples of a fixed order suffice for the eventual quantifier.
 
